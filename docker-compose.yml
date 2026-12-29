@@ -1,0 +1,15 @@
+services:
+  gateway:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HERMES_UID=${HERMES_UID:-1000}
+      - HERMES_GID=${HERMES_GID:-1000}
+    volumes:
+      - ~/.hermes:/opt/data
+    tmpfs:
+      - /opt/data/runtime/provider-plugins:mode=1777
+    command: ["gateway", "run"]

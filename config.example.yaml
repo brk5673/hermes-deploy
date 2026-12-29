@@ -1,0 +1,16 @@
+# Configuración base de Hermes Agent (copiar a ~/.hermes/config.yaml en el servidor)
+# No contiene secretos: las claves van en .env o ~/.hermes/.env.
+
+plugins:
+  enabled:
+    - google
+
+model:
+  default: "gemini-3.1-flash-lite"
+  provider: "gemini"
+  base_url: "https://generativelanguage.googleapis.com/v1beta"
+
+fallback_providers:
+  - provider: "gemini"
+    model: "gemini-3.5-flash-lite"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"

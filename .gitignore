@@ -1,0 +1,23 @@
+# Secretos y entorno local (NUNCA subir a GitHub)
+.env
+.env.*
+!.env.example
+
+# Datos/config local con credenciales o historial
+config.yaml
+auth.json
+*.db
+*.db-shm
+*.db-wal
+*.lock
+*.key
+*.pem
+*.pid
+sessions/
+logs/
+runtime/
+state/
+backups/
+
+# Sistema operativo
+.DS_Store
